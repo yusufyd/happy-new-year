@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2027, Maryam ✨</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Romantic Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        /* Custom Typography & Theme Styles */
+        :root {
+            --gold: #f5d0a9;
+            --rose-gold: #e8b4a8;
+            --midnight: #070b19;
+            --velvet: #12172f;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at 50% 0%, #1a183b 0%, #0b0e1f 55%, #050712 100%);
+            color: #f9f3ee;
+            overflow-x: hidden;
+            min-height: 100vh;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-script {
+            font-family: 'Great Vibes', cursive;
+        }
+
+        .font-serif-elegant {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* Fullscreen Background Canvas for Fireworks & Bokeh */
+        #sky-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Floating Sparkle & Heart Burst Particles */
+        #particle-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+            overflow: hidden;
+        }
+
+        .burst-particle {
+            position: absolute;
+            pointer-events: none;
+            animation: floatUpAndFade var(--dur, 2.5s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            will-change: transform, opacity;
+        }
+
+        @keyframes floatUpAndFade {
+            0% {
+                transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.2) rotate(var(--rot));
+                opacity: 0;
+            }
+        }
+
+        /* Glassmorphic Card with Rose Gold Glow */
+        .note-card {
+            background: linear-gradient(145deg, rgba(22, 26, 52, 0.78) 0%, rgba(13, 16, 36, 0.88) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(232, 180, 168, 0.28);
+            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.7),
+                        0 0 40px rgba(232, 180, 168, 0.08),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        }
+
+        /* Shimmer Text Effect for Gold Accents */
+        .text-shimmer {
+            background: linear-gradient(90deg, #f3d5b5 0%, #fff6eb 45%, #e8b4a8 80%, #f3d5b5 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shimmer 5s linear infinite;
+        }
+
+        @keyframes shimmer {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        /* Gentle Floating Animation for Envelope / Seal */
+        .float-slow {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Subtle Pulse Glow for CTA Button */
+        .glow-btn {
+            background: linear-gradient(135deg, #d89b8d 0%, #b56f76 50%, #9b5263 100%);
+            box-shadow: 0 8px 28px rgba(216, 155, 141, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .glow-btn:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 12px 35px rgba(216, 155, 141, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+        }
+
+        .glow-btn:active {
+            transform: translateY(0px) scale(0.98);
+        }
+
+        /* Reveal Transition */
+        .screen-transition {
+            transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .hidden-screen {
+            opacity: 0;
+            transform: scale(0.95) translateY(20px);
+            pointer-events: none;
+            position: absolute;
+        }
+
+        .visible-screen {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            pointer-events: auto;
+        }
+
+        /* Envelope Visual Styling */
+        .envelope-wrapper {
+            position: relative;
+            width: 280px;
+            height: 185px;
+            background: linear-gradient(160deg, #252246 0%, #171530 100%);
+            border-radius: 16px;
+            border: 1px solid rgba(232, 180, 168, 0.35);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 35px rgba(232, 180, 168, 0.14);
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 55%;
+            background: linear-gradient(180deg, rgba(232, 180, 168, 0.18) 0%, rgba(42, 37, 74, 0.9) 100%);
+            clip-path: polygon(0 0, 50% 100%, 100% 0);
+            border-bottom: 1px solid rgba(232, 180, 168, 0.3);
+            z-index: 2;
+        }
+
+        .wax-seal {
+            position: absolute;
+            top: 52%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 58px;
+            height: 58px;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 35% 30%, #f1c3b6 0%, #c97d82 55%, #8f4756 100%);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5), 0 0 18px rgba(232, 180, 168, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3;
+            transition: transform 0.3s ease;
+        }
+
+        .envelope-wrapper:hover .wax-seal {
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        /* Staggered fade-in for paragraphs once opened */
+        .reveal-line {
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 0.85s ease, transform 0.85s ease;
+        }
+
+        .visible-screen .reveal-line {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Polaroid Memory Cards */
+        .polaroid-card {
+            background: linear-gradient(165deg, #fbf6f1 0%, #f1e5dc 100%);
+            padding: 10px 10px 26px 10px;
+            border-radius: 6px;
+            box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.72),
+                        0 0 24px rgba(232, 180, 168, 0.14);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+            cursor: pointer;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.55);
+        }
+
+        .polaroid-card:hover {
+            transform: translateY(-6px) rotate(0deg) scale(1.03) !important;
+            box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.8),
+                        0 0 30px rgba(245, 208, 169, 0.28);
+            z-index: 20;
+        }
+
+        .polaroid-caption {
+            font-family: 'Great Vibes', cursive;
+            color: #4a2e35;
+            font-size: 1.25rem;
+            line-height: 1.2;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .polaroid-tape {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2deg);
+            width: 68px;
+            height: 20px;
+            background: rgba(232, 180, 168, 0.45);
+            backdrop-filter: blur(4px);
+            border-radius: 2px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+            z-index: 2;
+        }
+
+        /* Subtle staggered tilt classes */
+        .tilt-left { transform: rotate(-3deg); }
+        .tilt-right { transform: rotate(2.8deg); }
+        .tilt-slight-left { transform: rotate(-1.8deg); }
+        .tilt-slight-right { transform: rotate(1.8deg); }
+        .tilt-center { transform: rotate(-0.8deg); }
+
+        /* Fullscreen Lightbox Modal */
+        #lightbox-modal {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        #lightbox-modal.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        #lightbox-img {
+            transform: scale(0.94);
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        #lightbox-modal.open #lightbox-img {
+            transform: scale(1);
+        }
+    </style>
+</head>
+<body class="relative flex items-center justify-center min-h-screen px-4 py-10 sm:py-16">
+
+    <!-- Animated Night Sky Canvas (Stars, Bokeh & Gentle Fireworks) -->
+    <canvas id="sky-canvas"></canvas>
+
+    <!-- Floating Burst Particle Layer (Hearts & Sparkles) -->
+    <div id="particle-layer"></div>
+
+    <!-- Main Container -->
+    <main class="relative z-10 w-full max-w-xl mx-auto flex flex-col items-center justify-center">
+
+        <!-- =========================================
+             STAGE 1: OPENING ENVELOPE SCREEN
+        ========================================== -->
+        <section id="opening-screen" class="screen-transition visible-screen w-full flex flex-col items-center text-center px-2">
+            <!-- Small Festive Label -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#e8b4a8]/30 bg-[#1a1838]/60 backdrop-blur-md text-xs sm:text-sm tracking-[0.22em] uppercase text-[#f3d5b5] mb-6">
+                <span>✨</span>
+                <span>Welcome 2027</span>
+                <span>✨</span>
+            </div>
+
+            <!-- Title -->
+            <h1 class="font-script text-5xl sm:text-6xl md:text-7xl text-shimmer mb-3 leading-tight">
+                For Maryam
+            </h1>
+            <p class="font-serif-elegant italic text-lg sm:text-xl text-[#e8d5d0]/90 mb-10 max-w-xs sm:max-w-sm">
+                A little New Year note written just for my otherhalf
+            </p>
+
+            <!-- Interactive Envelope -->
+            <div id="open-envelope" class="float-slow envelope-wrapper mb-8" role="button" aria-label="Open Your New Year Note, Maryam" tabindex="0">
+                <div class="envelope-flap"></div>
+                <div class="wax-seal">
+                    <span class="text-2xl select-none" aria-hidden="true">❤️</span>
+                </div>
+                <div class="absolute bottom-4 inset-x-0 text-center z-10">
+                    <span class="font-serif-elegant tracking-widest text-xs uppercase text-[#f3d5b5]/80">To My Love</span>
+                </div>
+            </div>
+
+            <!-- Interactive Button -->
+            <button id="open-btn" type="button" class="glow-btn px-8 py-4 rounded-full text-white font-medium text-sm sm:text-base tracking-wide flex items-center gap-2.5 cursor-pointer">
+                <span>Open Your New Year Note, Maryam</span>
+                <span class="text-lg">❤️</span>
+            </button>
+
+            <p class="mt-5 text-xs text-[#e8d5d0]/55 tracking-wide">
+                Tap to open
+            </p>
+        </section>
+
+        <!-- =========================================
+             STAGE 2: ROMANTIC MESSAGE CARD
+        ========================================== -->
+        <section id="message-screen" class="screen-transition hidden-screen w-full">
+            <article class="note-card rounded-3xl p-6 sm:p-10 md:p-12 w-full relative overflow-hidden">
+                <!-- Decorative Corner Sparkles -->
+                <div class="absolute top-4 right-5 text-[#f3d5b5]/40 text-xl select-none">✦</div>
+                <div class="absolute bottom-4 left-5 text-[#f3d5b5]/40 text-lg select-none">✦</div>
+
+                <!-- Header -->
+                <header class="text-center mb-7 sm:mb-9 reveal-line" style="transition-delay: 0.1s;">
+                    <div class="inline-block px-3.5 py-1 rounded-full bg-[#e8b4a8]/10 border border-[#e8b4a8]/25 text-[11px] sm:text-xs tracking-[0.2em] uppercase text-[#f3d5b5] mb-3">
+                        Happy New Year • 2027
+                    </div>
+                    <h2 class="font-script text-4xl sm:text-5xl text-shimmer leading-tight">
+                        My Dearest Maryam
+                    </h2>
+                    <div class="w-16 h-px bg-gradient-to-r from-transparent via-[#e8b4a8]/60 to-transparent mx-auto mt-4"></div>
+                </header>
+
+                <!-- Exact User Message (Preserving Exact Words & Emojis) -->
+                <div class="font-serif-elegant text-[19px] sm:text-[21px] leading-[1.75] text-[#f7eee7] space-y-5 text-left">
+                    <p class="reveal-line text-[#f5d0a9] text-xl sm:text-2xl font-semibold" style="transition-delay: 0.25s;">
+                        Hi sweetheart 🥰🥰
+                    </p>
+
+                    <p class="reveal-line" style="transition-delay: 0.45s;">
+                        Meeting you has been one of the sweetest things that happened to me this year.
+                    </p>
+
+                    <p class="reveal-line" style="transition-delay: 0.65s;">
+                        Lately i have been missing you &amp; haven't been talking much but I'm so grateful that our paths crossed, and I'm happy I get to step into another year with you in my life. As we welcome this new year, I hope it brings us more happiness, beautiful memories, growth and endless reasons to love each other even more.
+                    </p>
+
+                    <p class="reveal-line" style="transition-delay: 0.85s;">
+                        I hope this is just the first of many New Years we'll celebrate together. I look forward to writing you this same message next year, and the year after, and for so many more years to come, with even more love in my heart each time.
+                    </p>
+
+                    <div class="reveal-line pt-3 text-center space-y-1.5" style="transition-delay: 1.05s;">
+                        <p class="italic text-[#e8b4a8] text-xl sm:text-2xl">
+                            Here's to us, My otherhalf
+                        </p>
+                        <p class="font-semibold text-[#f5d0a9] text-xl sm:text-2xl">
+                            Happy New Year, my love.
+                        </p>
+                        <p class="text-xl sm:text-2xl font-semibold text-white">
+                            I love you so much. ❤️🥰
+                        </p>
+                    </div>
+                </div>
+
+                <!-- =========================================
+                     PHOTO GALLERY: "US" & "MY OTHERHALF"
+                ========================================== -->
+                <div class="reveal-line mt-10 pt-8 border-t border-[#e8b4a8]/20 space-y-10" style="transition-delay: 1.15s;">
+
+                    <!-- Featured "Us" Duo -->
+                    <div>
+                        <div class="text-center mb-5">
+                            <span class="text-[11px] tracking-[0.25em] uppercase text-[#e8b4a8]/80">Our Memories</span>
+                            <h3 class="font-script text-3xl sm:text-4xl text-shimmer mt-1">Us</h3>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-5 items-center max-w-lg mx-auto">
+                            <!-- Landscape photo together: framed cleanly to crop out grey screenshot bars -->
+                            <figure class="polaroid-card tilt-slight-left" data-src="IMG-20260904-WA0049.jpg" data-caption="My favorite place is right next to you ❤️">
+                                <span class="polaroid-tape"></span>
+                                <div class="w-full aspect-[16/10] overflow-hidden rounded-sm bg-[#12172f]">
+                                    <img
+                                        src="IMG-20260904-WA0049.jpg"
+                                        alt="Us together in the car"
+                                        class="w-full h-full object-cover object-center scale-[1.03]"
+                                        onerror="this.src='https://placehold.co/640x400/1a183b/f5d0a9?text=Us+Together'"
+                                    >
+                                </div>
+                                <figcaption class="polaroid-caption">Right next to you</figcaption>
+                            </figure>
+
+                            <!-- Second photo together -->
+                            <figure class="polaroid-card tilt-slight-right" data-src="IMG-20261017-WA0031.jpg" data-caption="Us, always &amp; into 2027 🥰">
+                                <span class="polaroid-tape" style="transform: translateX(-50%) rotate(3deg);"></span>
+                                <div class="w-full aspect-[4/5] sm:aspect-[16/10] overflow-hidden rounded-sm bg-[#12172f]">
+                                    <img
+                                        src="IMG-20261017-WA0031.jpg"
+                                        alt="Us together smiling"
+                                        class="w-full h-full object-cover object-[50%_40%]"
+                                        onerror="this.src='https://placehold.co/640x400/1a183b/f5d0a9?text=Us+Forever'"
+                                    >
+                                </div>
+                                <figcaption class="polaroid-caption">Here's to us</figcaption>
+                            </figure>
+                        </div>
+                    </div>
+
+                    <!-- Staggered "My Otherhalf" Solo Trio -->
+                    <div>
+                        <div class="text-center mb-6">
+                            <span class="text-[11px] tracking-[0.25em] uppercase text-[#e8b4a8]/80">The Sweetest Part of My Year</span>
+                            <h3 class="font-script text-3xl sm:text-4xl text-shimmer mt-1">My Otherhalf</h3>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-4 items-center px-1">
+                            <!-- Solo 1 -->
+                            <figure class="polaroid-card tilt-left sm:mt-4" data-src="IMG-20260329-WA0108.jpg" data-caption="So effortlessly stunning ✨">
+                                <span class="polaroid-tape"></span>
+                                <div class="w-full aspect-[3/4] overflow-hidden rounded-sm bg-[#12172f]">
+                                    <img
+                                        src="IMG-20260329-WA0108.jpg"
+                                        alt="Maryam portrait 1"
+                                        class="w-full h-full object-cover object-top"
+                                        onerror="this.src='https://placehold.co/450x600/1a183b/f5d0a9?text=Maryam'"
+                                    >
+                                </div>
+                                <figcaption class="polaroid-caption">My sweet</figcaption>
+                            </figure>
+
+                            <!-- Solo 2 (Elevated center) -->
+                            <figure class="polaroid-card tilt-center sm:-mt-3" data-src="IMG-20260414-WA0079.jpg" data-caption="That smile makes my whole day 🥰">
+                                <span class="polaroid-tape" style="transform: translateX(-50%) rotate(1.5deg);"></span>
+                                <div class="w-full aspect-[3/4] overflow-hidden rounded-sm bg-[#12172f]">
+                                    <img
+                                        src="IMG-20260414-WA0079.jpg"
+                                        alt="Maryam portrait 2"
+                                        class="w-full h-full object-cover object-[50%_30%]"
+                                        onerror="this.src='https://placehold.co/450x600/1a183b/f5d0a9?text=Maryam'"
+                                    >
+                                </div>
+                                <figcaption class="polaroid-caption">Always glowing</figcaption>
+                            </figure>
+
+                            <!-- Solo 3 -->
+                            <figure class="polaroid-card tilt-right sm:mt-5" data-src="IMG-20260603-WA0132.jpg" data-caption="My heart, my Maryam ❤️">
+                                <span class="polaroid-tape" style="transform: translateX(-50%) rotate(-3deg);"></span>
+                                <div class="w-full aspect-[3/4] overflow-hidden rounded-sm bg-[#12172f]">
+                                    <img
+                                        src="IMG-20260603-WA0132.jpg"
+                                        alt="Maryam portrait 3"
+                                        class="w-full h-full object-cover object-[50%_35%]"
+                                        onerror="this.src='https://placehold.co/450x600/1a183b/f5d0a9?text=Maryam'"
+                                    >
+                                </div>
+                                <figcaption class="polaroid-caption">My love</figcaption>
+                            </figure>
+                        </div>
+                        <p class="text-center text-[11px] text-[#e8d5d0]/55 mt-5 tracking-wide">
+                            Tap any photo to view full screen ✨
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- Interactive Heart Burst Button -->
+                <div class="reveal-line mt-9 sm:mt-11 pt-6 border-t border-[#e8b4a8]/20 flex flex-col items-center gap-3" style="transition-delay: 1.25s;">
+                    <button id="heart-btn" type="button" class="glow-btn px-7 py-3.5 rounded-full text-white text-sm sm:text-base font-medium tracking-wide flex items-center gap-2 cursor-pointer">
+                        <span>Send a Heart Back</span>
+                        <span class="text-lg">❤️</span>
+                    </button>
+                    <p id="heart-feedback" class="text-xs sm:text-sm text-[#e8b4a8]/90 italic h-5 transition-opacity duration-300 opacity-0">
+                        Cheers to 2027 together ✨
+                    </p>
+                </div>
+            </article>
+
+            <!-- Subtle Replay Option -->
+            <div class="text-center mt-5">
+                <button id="replay-btn" type="button" class="text-xs text-[#e8d5d0]/55 hover:text-[#f3d5b5] transition-colors tracking-wider uppercase cursor-pointer">
+                    Replay Envelope ✨
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================
+         FULLSCREEN LIGHTBOX MODAL
+    ========================================== -->
+    <div id="lightbox-modal" class="fixed inset-0 z-[100] bg-[#050712]/90 backdrop-blur-md flex flex-col items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-label="Full screen photo view">
+        <button id="lightbox-close" type="button" class="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 border border-[#e8b4a8]/40 text-white text-2xl flex items-center justify-center cursor-pointer transition-colors" aria-label="Close photo">
+            &times;
+        </button>
+        <div class="max-w-lg w-full flex flex-col items-center">
+            <img id="lightbox-img" src="" alt="Expanded memory" class="max-h-[75vh] w-auto rounded-2xl border border-[#e8b4a8]/35 shadow-2xl object-contain bg-[#0b0e1f]">
+            <p id="lightbox-caption" class="font-script text-2xl sm:text-3xl text-[#f5d0a9] mt-4 text-center"></p>
+        </div>
+    </div>
+
+    <!-- =========================================
+         INTERACTION & ANIMATION SCRIPTS
+    ========================================== -->
+    <script>
+        /* -------------------------------------------------------
+           1. Animated Night Sky Canvas: Stars, Bokeh & Fireworks
+        ------------------------------------------------------- */
+        const canvas = document.getElementById('sky-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        const stars = [];
+        const bokeh = [];
+        const fireworks = [];
+        const sparks = [];
+
+        const palette = [
+            'rgba(245, 208, 169,', // Warm gold
+            'rgba(232, 180, 168,', // Rose gold
+            'rgba(255, 240, 224,', // Soft champagne
+            'rgba(218, 155, 168,'  // Dusty rose
+        ];
+
+        function initSky() {
+            stars.length = 0;
+            bokeh.length = 0;
+
+            const starCount = Math.min(90, Math.floor((width * height) / 9000));
+            for (let i = 0; i < starCount; i++) {
+                stars.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: Math.random() * 1.4 + 0.4,
+                    alpha: Math.random(),
+                    speed: Math.random() * 0.015 + 0.005
+                });
+            }
+
+            const bokehCount = 14;
+            for (let i = 0; i < bokehCount; i++) {
+                bokeh.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: Math.random() * 55 + 25,
+                    vx: (Math.random() - 0.5) * 0.18,
+                    vy: (Math.random() - 0.5) * 0.18,
+                    color: palette[i % palette.length],
+                    alpha: Math.random() * 0.06 + 0.025
+                });
+            }
+        }
+
+        function launchFirework(targetX) {
+            const x = targetX !== undefined ? targetX : Math.random() * (width * 0.7) + width * 0.15;
+            const y = height + 10;
+            const targetY = Math.random() * (height * 0.35) + height * 0.12;
+            const color = palette[Math.floor(Math.random() * palette.length)];
+            fireworks.push({ x, y, targetY, speed: Math.random() * 2 + 4.2, color });
+        }
+
+        function explodeFirework(fw) {
+            const count = 28;
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+                const speed = Math.random() * 2.2 + 0.8;
+                sparks.push({
+                    x: fw.x,
+                    y: fw.y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    life: 1,
+                    decay: Math.random() * 0.014 + 0.01,
+                    r: Math.random() * 2 + 1,
+                    color: fw.color
+                });
+            }
+        }
+
+        let lastAutoFirework = 0;
+        function animateSky(timestamp) {
+            ctx.clearRect(0, 0, width, height);
+
+            // Draw soft glowing bokeh lights
+            for (const b of bokeh) {
+                b.x += b.vx;
+                b.y += b.vy;
+                if (b.x < -b.r) b.x = width + b.r;
+                if (b.x > width + b.r) b.x = -b.r;
+                if (b.y < -b.r) b.y = height + b.r;
+                if (b.y > height + b.r) b.y = -b.r;
+
+                const grad = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
+                grad.addColorStop(0, `${b.color} ${b.alpha})`);
+                grad.addColorStop(1, `${b.color} 0)`);
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Draw twinkling stars
+            for (const s of stars) {
+                s.alpha += s.speed;
+                const a = (Math.sin(s.alpha) + 1) / 2 * 0.75 + 0.15;
+                ctx.fillStyle = `rgba(255, 245, 232, ${a})`;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Launch gentle ambient firework periodically
+            if (timestamp - lastAutoFirework > 3200) {
+                launchFirework();
+                lastAutoFirework = timestamp;
+            }
+
+            // Update & draw rising fireworks
+            for (let i = fireworks.length - 1; i >= 0; i--) {
+                const fw = fireworks[i];
+                fw.y -= fw.speed;
+                ctx.fillStyle = `${fw.color} 0.85)`;
+                ctx.beginPath();
+                ctx.arc(fw.x, fw.y, 2.2, 0, Math.PI * 2);
+                ctx.fill();
+
+                if (fw.y <= fw.targetY) {
+                    explodeFirework(fw);
+                    fireworks.splice(i, 1);
+                }
+            }
+
+            // Update & draw firework sparks
+            for (let i = sparks.length - 1; i >= 0; i--) {
+                const sp = sparks[i];
+                sp.x += sp.vx;
+                sp.y += sp.vy;
+                sp.vy += 0.028; // gentle gravity
+                sp.life -= sp.decay;
+
+                if (sp.life <= 0) {
+                    sparks.splice(i, 1);
+                    continue;
+                }
+
+                ctx.fillStyle = `${sp.color} ${sp.life})`;
+                ctx.beginPath();
+                ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            requestAnimationFrame(animateSky);
+        }
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            initSky();
+        });
+
+        /* -------------------------------------------------------
+           2. Floating Hearts & Sparkles Burst Helper
+        ------------------------------------------------------- */
+        const particleLayer = document.getElementById('particle-layer');
+        const emojis = ['❤️', '🥰', '✨', '💖', '💕', '🥂'];
+
+        function burstParticles(originX, originY, count = 22) {
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('span');
+                el.className = 'burst-particle';
+                el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+
+                const size = Math.random() * 14 + 14;
+                const dx = (Math.random() - 0.5) * 280;
+                const dy = -(Math.random() * 240 + 100);
+                const rot = (Math.random() - 0.5) * 70;
+                const dur = Math.random() * 1.1 + 1.8;
+
+                el.style.left = `${originX}px`;
+                el.style.top = `${originY}px`;
+                el.style.fontSize = `${size}px`;
+                el.style.setProperty('--dx', `${dx}px`);
+                el.style.setProperty('--dy', `${dy}px`);
+                el.style.setProperty('--rot', `${rot}deg`);
+                el.style.setProperty('--dur', `${dur}s`);
+
+                particleLayer.appendChild(el);
+                setTimeout(() => el.remove(), dur * 1000);
+            }
+        }
+
+        /* -------------------------------------------------------
+           3. Screen Transitions & Button Events
+        ------------------------------------------------------- */
+        const openingScreen = document.getElementById('opening-screen');
+        const messageScreen = document.getElementById('message-screen');
+        const openEnvelope = document.getElementById('open-envelope');
+        const openBtn = document.getElementById('open-btn');
+        const heartBtn = document.getElementById('heart-btn');
+        const heartFeedback = document.getElementById('heart-feedback');
+        const replayBtn = document.getElementById('replay-btn');
+
+        const sweetNotes = [
+            "Cheers to 2027 together ✨",
+            "Sent straight to his heart ❤️",
+            "Here's to many more New Years 🥰",
+            "Love you always, Maryam 💖"
+        ];
+        let noteIdx = 0;
+
+        function openNote(event) {
+            const x = event && event.clientX ? event.clientX : window.innerWidth / 2;
+            const y = event && event.clientY ? event.clientY : window.innerHeight / 2;
+
+            burstParticles(x, y, 28);
+            launchFirework(window.innerWidth * 0.3);
+            launchFirework(window.innerWidth * 0.7);
+
+            openingScreen.classList.remove('visible-screen');
+            openingScreen.classList.add('hidden-screen');
+
+            setTimeout(() => {
+                messageScreen.classList.remove('hidden-screen');
+                messageScreen.classList.add('visible-screen');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 300);
+        }
+
+        openEnvelope.addEventListener('click', openNote);
+        openEnvelope.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') openNote(e);
+        });
+        openBtn.addEventListener('click', openNote);
+
+        heartBtn.addEventListener('click', (e) => {
+            const rect = heartBtn.getBoundingClientRect();
+            const originX = rect.left + rect.width / 2;
+            const originY = rect.top + rect.height / 2;
+
+            burstParticles(originX, originY, 24);
+            launchFirework(originX);
+
+            heartFeedback.textContent = sweetNotes[noteIdx % sweetNotes.length];
+            heartFeedback.style.opacity = '1';
+            noteIdx++;
+        });
+
+        replayBtn.addEventListener('click', () => {
+            messageScreen.classList.remove('visible-screen');
+            messageScreen.classList.add('hidden-screen');
+            setTimeout(() => {
+                openingScreen.classList.remove('hidden-screen');
+                openingScreen.classList.add('visible-screen');
+            }, 300);
+        });
+
+        /* -------------------------------------------------------
+           4. Lightbox Modal for Full-Screen Photo Preview
+        ------------------------------------------------------- */
+        const lightboxModal = document.getElementById('lightbox-modal');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+        const lightboxClose = document.getElementById('lightbox-close');
+        const polaroids = document.querySelectorAll('.polaroid-card');
+
+        function openLightbox(src, caption) {
+            lightboxImg.src = src;
+            lightboxCaption.textContent = caption || '';
+            lightboxModal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightboxModal.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        polaroids.forEach((card) => {
+            card.addEventListener('click', () => {
+                openLightbox(card.dataset.src, card.dataset.caption);
+            });
+        });
+
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightboxModal.addEventListener('click', (e) => {
+            if (e.target === lightboxModal) closeLightbox();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && lightboxModal.classList.contains('open')) {
+                closeLightbox();
+            }
+        });
+
+        window.onload = function () {
+            initSky();
+            requestAnimationFrame(animateSky);
+            // Gentle welcoming firework shortly after load
+            setTimeout(() => launchFirework(width * 0.5), 600);
+        };
+    </script>
+</body>
+</html>
